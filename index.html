@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>疫苗預約 / 登記系統 — 統計分析平台</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+</head>
+<body>
+  <!-- 側邊導覽 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">疫</div>
+      <div class="brand-text">
+        <h1>疫苗預約系統</h1>
+        <span>統計分析平台</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="nav-item active" data-target="sec-overview"><span class="dot"></span>總覽儀表</a>
+      <a class="nav-item" data-target="sec-crowd"><span class="dot"></span>人群維度</a>
+      <a class="nav-item" data-target="sec-vaccine"><span class="dot"></span>疫苗維度</a>
+      <a class="nav-item" data-target="sec-reserve"><span class="dot"></span>預約與流程</a>
+      <a class="nav-item" data-target="sec-site"><span class="dot"></span>點位與人員</a>
+      <a class="nav-item" data-target="sec-health"><span class="dot"></span>健康與不良反應</a>
+      <a class="nav-item" data-target="sec-stock"><span class="dot"></span>庫存與供應鏈</a>
+      <a class="nav-item" data-target="sec-plan"><span class="dot"></span>計畫與提醒</a>
+      <a class="nav-item" data-target="sec-detail"><span class="dot"></span>資料明細</a>
+    </nav>
+    <div class="sidebar-foot">
+      <p>資料來源：模擬資料集</p>
+      <p id="gen-time">產生時間：—</p>
+    </div>
+  </aside>
+
+  <!-- 主內容 -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h2>疫苗接種統計分析儀表板</h2>
+        <p>多維度接種數據視覺化　·　全程接種・預約履約・庫存供應一覽</p>
+      </div>
+      <div class="topbar-clock">
+        <div class="clock-time" id="clock">--:--:--</div>
+        <div class="clock-date" id="date">—</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- 總覽 -->
+      <section id="sec-overview" class="section">
+        <h3 class="section-title"><span></span>總覽指標</h3>
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-head">每月新增建檔人數</div><div class="chart" id="c-monthly-reg"></div></div>
+          <div class="card"><div class="card-head">每月接種人次趨勢</div><div class="chart" id="c-monthly-vacc"></div></div>
+        </div>
+      </section>
+
+      <!-- 人群維度 -->
+      <section id="sec-crowd" class="section">
+        <h3 class="section-title"><span></span>人群維度分析</h3>
+        <div class="grid grid-3">
+          <div class="card"><div class="card-head">年齡段分布</div><div class="chart" id="c-age"></div></div>
+          <div class="card"><div class="card-head">性別占比</div><div class="chart" id="c-gender"></div></div>
+          <div class="card"><div class="card-head">人群類型分布</div><div class="chart" id="c-usertype"></div></div>
+        </div>
+        <div class="grid grid-1">
+          <div class="card"><div class="card-head">各縣市建檔人數分布</div><div class="chart chart-tall" id="c-region"></div></div>
+        </div>
+      </section>
+
+      <!-- 疫苗維度 -->
+      <section id="sec-vaccine" class="section">
+        <h3 class="section-title"><span></span>疫苗維度分析</h3>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-head">各疫苗分類接種人次</div><div class="chart" id="c-cat"></div></div>
+          <div class="card"><div class="card-head">收費類型占比</div><div class="chart" id="c-charge"></div></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-head">劑次完成漏斗（首劑 / 第二劑 / 第三劑）</div><div class="chart" id="c-dose"></div></div>
+          <div class="card"><div class="card-head">單一疫苗接種人次 Top 10</div><div class="chart" id="c-topvaccine"></div></div>
+        </div>
+      </section>
+
+      <!-- 預約與流程 -->
+      <section id="sec-reserve" class="section">
+        <h3 class="section-title"><span></span>預約與流程維度</h3>
+        <div class="grid grid-3">
+          <div class="card"><div class="card-head">預約狀態占比</div><div class="chart" id="c-resstatus"></div></div>
+          <div class="card"><div class="card-head">預約渠道占比</div><div class="chart" id="c-channel"></div></div>
+          <div class="card"><div class="card-head">預約履約率</div><div class="chart" id="c-fulfill"></div></div>
+        </div>
+        <div class="grid grid-1">
+          <div class="card"><div class="card-head">各時段預約人流分布</div><div class="chart" id="c-slot"></div></div>
+        </div>
+      </section>
+
+      <!-- 點位與人員 -->
+      <section id="sec-site" class="section">
+        <h3 class="section-title"><span></span>接種點位與人員維度</h3>
+        <div class="grid grid-1">
+          <div class="card"><div class="card-head">各接種點位接種人次</div><div class="chart chart-tall" id="c-site"></div></div>
+        </div>
+        <div class="grid grid-1">
+          <div class="card"><div class="card-head">工作人員接種工作量排行 Top 10</div><div class="chart" id="c-staff"></div></div>
+        </div>
+      </section>
+
+      <!-- 健康與不良反應 -->
+      <section id="sec-health" class="section">
+        <h3 class="section-title"><span></span>健康與不良反應維度</h3>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-head">預檢不符合接種原因分布</div><div class="chart" id="c-review"></div></div>
+          <div class="card"><div class="card-head">不良反應類型人次統計</div><div class="chart" id="c-adverse"></div></div>
+        </div>
+      </section>
+
+      <!-- 庫存供應鏈 -->
+      <section id="sec-stock" class="section">
+        <h3 class="section-title"><span></span>庫存與供應鏈維度</h3>
+        <div class="grid grid-1">
+          <div class="card"><div class="card-head">各點位庫存餘量與臨期數量</div><div class="chart chart-tall" id="c-stock"></div></div>
+        </div>
+        <div class="grid grid-1">
+          <div class="card">
+            <div class="card-head">庫存預警清單（低於預警閾值 / 臨期 90 天內）</div>
+            <div class="table-wrap"><table id="t-stock-warn"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 計畫與提醒 -->
+      <section id="sec-plan" class="section">
+        <h3 class="section-title"><span></span>計畫與提醒維度</h3>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-head">接種計畫狀態分布</div><div class="chart" id="c-planstatus"></div></div>
+          <div class="card"><div class="card-head">訊息提醒觸達率</div><div class="chart" id="c-remind"></div></div>
+        </div>
+      </section>
+
+      <!-- 資料明細 -->
+      <section id="sec-detail" class="section">
+        <h3 class="section-title"><span></span>資料明細表</h3>
+        <div class="grid grid-1">
+          <div class="card">
+            <div class="card-head">疫苗資訊主檔（vaccine_info）</div>
+            <div class="table-wrap"><table id="t-vaccine"></table></div>
+          </div>
+        </div>
+        <div class="grid grid-1">
+          <div class="card">
+            <div class="card-head">接種點位（vaccination_site）</div>
+            <div class="table-wrap"><table id="t-site"></table></div>
+          </div>
+        </div>
+        <div class="grid grid-1">
+          <div class="card">
+            <div class="card-head">使用者檔案範例（user_base，個資已脫敏）</div>
+            <div class="table-wrap"><table id="t-user"></table></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="loading" class="loading"><div class="spinner"></div><p>資料載入中…</p></div>
+
+  <!-- 資料（JS 包裝檔，支援 file:// 直接開啟） -->
+  <script src="data/dataset.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+</body>
+</html>
